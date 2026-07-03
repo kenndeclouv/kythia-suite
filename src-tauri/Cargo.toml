@@ -1,0 +1,42 @@
+[package]
+name = "kythia-suite"
+version = "0.1.0"
+description = "Kythia Suite is the central hub and application launcher for the entire Kythia app ecosystem"
+authors = ["kenndeclouv"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "kythia_suite_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.0-rc", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.52.3", features = ["full"] }
+chrono = "0.4.38"
+futures = "0.3.32"
+base64 = "0.22.1"
+tauri-plugin-autostart = "2.5.1"
+async-trait = "0.1.80"
+uuid = { version = "1.8", features = ["v4"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-single-instance = "2"
+winreg = "0.55"
+tauri-plugin-notification = "2.3.2"
+tauri-plugin-fs = "2"
+tauri-plugin-process = "2"
+reqwest = { version = "0.12", features = ["json"] }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater = "2"

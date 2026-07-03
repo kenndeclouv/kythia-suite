@@ -1,0 +1,64 @@
+{
+  "banners": [
+    {
+      "id": 1,
+      "image": "/workspace.webp"
+    },
+    {
+      "id": 2,
+      "image": "/data.webp"
+    },
+    {
+      "id": 3,
+      "image": "/shell.webp"
+    },
+    {
+      "id": 4,
+      "image": "/convert.webp"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "image": "/workspace.webp",
+      "badge": "MAJOR UPDATE",
+      "badgeColor": "bg-primary text-primary-foreground",
+      "date": "JULY 2, 2026",
+      "title": "Kythia Suite Beta is Live",
+      "description": "We're excited to announce the completely redesigned launcher experience. Manage all your tools with native performance and a unified gamification system.",
+      "content": [
+        "Welcome to the next generation of Kythia Suite. After months of rebuilding from the ground up, we are thrilled to unveil our new launcher designed specifically for performance and an unmatched developer experience.",
+        "The new 'Mothership' allows you to manage all Kythia applications seamlessly. Thanks to Tauri v2 and Rust, memory footprint is incredibly small while delivering a native, buttery smooth UI.",
+        "Additionally, we've integrated a unified gamification system. Every action you take across any Kythia app now earns you XP and Coins! Unlock themes, avatars, and title badges to customize your coding environment like never before."
+      ]
+    },
+    {
+      "id": 2,
+      "image": "/convert.webp",
+      "badge": "NEW APP",
+      "badgeColor": "bg-indigo-500 text-white",
+      "date": "JUNE 28, 2026",
+      "title": "Introducing Kythia Convert",
+      "description": "Say goodbye to bloated utilities. Kythia Convert brings lightning fast media and document conversion directly to your local machine without the cloud overhead.",
+      "content": [
+        "We believe that basic media conversion shouldn't require uploading your sensitive files to a random website or dealing with heavily ad-supported tools.",
+        "Kythia Convert runs 100% locally. Powered by Rust, it utilizes your native hardware to compress images, transcode videos, and convert documents at lightning speed.",
+        "Features include: Lossless WebP conversion, automatic metadata stripping (Privacy Shield), and Windows Context Menu integration. Try it out now from the 'Kythia Convert' tab!"
+      ]
+    },
+    {
+      "id": 3,
+      "image": "/data.webp",
+      "badge": "COMMUNITY",
+      "badgeColor": "bg-rose-500 text-white",
+      "date": "JUNE 15, 2026",
+      "title": "New Shop Items Added",
+      "description": "We've added 5 new exclusive themes and sound packs to the Kythia Store. Keep coding, earn coins, and flex your new aesthetics!",
+      "content": [
+        "The Kythia Store just got a massive restock! We've heard your requests and added a variety of brand new aesthetics for you to spend your hard-earned Kythia Coins on.",
+        "The new additions include: 'Cyberpunk Neon' Theme, 'Sakura Fall' Theme, the highly requested 'Mechanical Keyboard ASMR' sound pack, and three new animated avatars.",
+        "Remember, coins are earned simply by using Kythia apps in your daily workflow. Keep building, keep earning!"
+      ]
+    }
+  ]
+}

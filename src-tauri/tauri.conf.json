@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kythia Suite",
+  "version": "0.1.0",
+  "identifier": "com.kenndeclouv.kythia-suite",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Kythia Suite",
+        "visible": false,
+        "maximized": true,
+        "width": 1200,
+        "height": 600,
+        "minWidth": 900,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "licenseFile": "license.txt",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "wix": {
+        "dialogImagePath": "dialog-image.bmp",
+        "bannerPath": "banner-image.bmp"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDExOUIxRkVEN0E0RDM4QTcKUldTbk9FMTY3UitiRVNhVy8zYXNuOHowS0k5S09kQ1FERjMvSFpXL1dFRG5aSjJXUFBHUkJwTFYK",
+      "endpoints": [
+        "https://github.com/kenndeclouv/kythia-suite/releases/latest/download/update.json"
+      ]
+    }
+  }
+}
