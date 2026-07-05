@@ -112,31 +112,33 @@ function App() {
     }
   }, [data?.active_theme, isDataLoading]);
 
+  const LoadingScreen = (
+    <div data-tauri-drag-region className="flex h-screen w-full bg-background text-foreground items-center justify-center flex-col space-y-8 relative overflow-hidden">
+      {/* Decorative background blurs */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-secondary/20 rounded-full blur-2xl" />
+
+      <div className="relative w-48 h-48 flex items-center justify-center">
+        <img src={loadingAnimation} alt="Loading Animation" />
+      </div>
+
+      <div className="relative flex flex-col items-center">
+        <h2 className="text-3xl font-extrabold tracking-tight text-foreground">KYTHIA</h2>
+        <div className="text-sm text-muted-foreground uppercase tracking-[0.3em] font-medium mt-2 flex items-center gap-2">
+          <span>Initializing Kythia Suite</span>
+          <Loader2 className="w-3 h-3 text-primary animate-spin" />
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      {isLoading ? (
-        <div data-tauri-drag-region className="flex h-screen w-full bg-background text-foreground items-center justify-center flex-col space-y-8 relative overflow-hidden">
-          {/* Decorative background blurs */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-secondary/20 rounded-full blur-2xl" />
-
-          <div className="relative w-48 h-48 flex items-center justify-center">
-            <img src={loadingAnimation} alt="Loading Animation" />
-          </div>
-
-          <div className="relative flex flex-col items-center">
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground">KYTHIA</h2>
-            <div className="text-sm text-muted-foreground uppercase tracking-[0.3em] font-medium mt-2 flex items-center gap-2">
-              <span>Initializing Kythia Suite</span>
-              <Loader2 className="w-3 h-3 text-primary animate-spin" />
-            </div>
-          </div>
-        </div>
-      ) : (
+      {isLoading ? LoadingScreen : (
         <Router>
           <GlobalContextMenu>
             <GlobalCommandPalette />
-            <Suspense fallback={<div className="flex-1 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>}>
+            <Suspense fallback={LoadingScreen}>
               <Routes>
                 <Route path="/" element={<MainWindow><Home /></MainWindow>} />
                 <Route path="/workspace" element={<MainWindow><Workspace /></MainWindow>} />

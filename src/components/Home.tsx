@@ -89,14 +89,31 @@ export function Home() {
   );
 
   useEffect(() => {
+    let isMounted = true;
+    const CACHE_KEY = 'kythia_home_content';
+    const CACHE_TTL = 15 * 60 * 1000; // 15 minutes
+
     const fetchContent = async () => {
       try {
-        const cached = localStorage.getItem('kythia_home_content');
+        const cached = localStorage.getItem(CACHE_KEY);
+        let isFresh = false;
+
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (parsed.banners) setBanners(parsed.banners);
-          if (parsed.news) setNews(parsed.news);
+          isFresh = Date.now() - (parsed.timestamp || 0) < CACHE_TTL;
+          
+          if (isMounted) {
+            // Handle both new format (parsed.data) and old format (parsed directly)
+            const banners = parsed.data?.banners || parsed.banners;
+            const news = parsed.data?.news || parsed.news;
+            
+            if (banners) setBanners(banners);
+            if (news) setNews(news);
+          }
         }
+
+        // Skip fetch if cache is still fresh to prevent spamming requests
+        if (isFresh) return;
 
         const res = await fetch('https://raw.githubusercontent.com/kenndeclouv/kythia-news/main/home.json', {
           cache: 'no-store'
@@ -104,9 +121,14 @@ export function Home() {
 
         if (res.ok) {
           const data = await res.json();
-          setBanners(data.banners || FALLBACK_BANNERS);
-          setNews(data.news || FALLBACK_NEWS_ITEMS);
-          localStorage.setItem('kythia_home_content', JSON.stringify(data));
+          if (isMounted) {
+            setBanners(data.banners || FALLBACK_BANNERS);
+            setNews(data.news || FALLBACK_NEWS_ITEMS);
+          }
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            data: data
+          }));
         }
       } catch (e) {
         console.warn('Failed to fetch remote home content. Using fallback.', e);
@@ -114,6 +136,10 @@ export function Home() {
     };
 
     fetchContent();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -168,7 +194,7 @@ export function Home() {
   }, [api]);
 
   return (
-    <div className="w-full flex-1 flex flex-col overflow-y-auto">
+    <div className="w-full flex-1 flex flex-col overflow-y-auto animate-in fade-in duration-500">
       <style>{`
         @keyframes timer-draw {
           0% { stroke-dashoffset: 101; }

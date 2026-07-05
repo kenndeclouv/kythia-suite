@@ -3,15 +3,15 @@ import { Search, CornerDownLeft, Home, Download, Terminal, Image, Database, Sett
 import { useNavigate } from "react-router-dom";
 
 const PAGES = [
-  { id: 'home', name: 'Home', path: '/', icon: Home, description: 'Return to dashboard' },
-  { id: 'workspace', name: 'Workspace', path: '/workspace', icon: Server, description: 'Manage environments' },
+  { id: 'home', name: 'Home', path: '/', icon: Home, description: 'Return to Home' },
   { id: 'gallery', name: 'Gallery', path: '/gallery', icon: Image, description: 'View media' },
-  { id: 'data', name: 'Data', path: '/data', icon: Database, description: 'Database management' },
-  { id: 'shell', name: 'Shell', path: '/shell', icon: Terminal, description: 'Terminal sessions' },
-  { id: 'convert', name: 'Convert', path: '/convert', icon: RefreshCw, description: 'File converter' },
-  { id: 'downloader', name: 'Downloader', path: '/downloader', icon: Download, description: 'Download manager' },
-  { id: 'control', name: 'Control', path: '/control', icon: SlidersHorizontal, description: 'System control' },
-  { id: 'api', name: 'API', path: '/api', icon: Shield, description: 'API routes and tokens' },
+  { id: 'workspace', name: 'Kythia Workspace', path: '/workspace', icon: Server, description: 'Manage environments' },
+  { id: 'data', name: 'Kythia Data', path: '/data', icon: Database, description: 'Database management' },
+  { id: 'shell', name: 'Kythia Shell', path: '/shell', icon: Terminal, description: 'Terminal sessions' },
+  { id: 'convert', name: 'Kythia Convert', path: '/convert', icon: RefreshCw, description: 'File converter' },
+  { id: 'downloader', name: 'Kythia Downloader', path: '/downloader', icon: Download, description: 'Download manager' },
+  { id: 'control', name: 'Kythia Control', path: '/control', icon: SlidersHorizontal, description: 'System control' },
+  { id: 'api', name: 'Kythia API', path: '/api', icon: Shield, description: 'API routes and tokens' },
   { id: 'profile', name: 'Profile', path: '/profile', icon: User, description: 'User profile' },
   { id: 'shop', name: 'Shop', path: '/shop', icon: ShoppingCart, description: 'Asset store' },
   { id: 'settings', name: 'Settings', path: '/settings', icon: Settings, description: 'App preferences' },
@@ -58,8 +58,6 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
     }
   }, [selectedIndex, isOpen]);
 
-  if (!shouldRender) return null;
-
   const q = (query || "").toLowerCase();
 
   const items = useMemo(() => {
@@ -70,6 +68,8 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
     navigate(item.path);
     onClose();
   }, [navigate, onClose]);
+
+  if (!shouldRender) return null;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {

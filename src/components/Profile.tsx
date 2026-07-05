@@ -108,8 +108,8 @@ export function Profile() {
   const progressPercent = Math.min(100, Math.max(0, (data.current_xp / xpNeeded) * 100));
 
   return (
-    <div className="w-full">
-      <div className="flex items-center justify-between pb-6 border-b border-border/50">
+    <div className="w-full animate-in fade-in duration-500">
+      <div className="flex items-center justify-between pb-6">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Developer Profile</h2>
           <p className="text-muted-foreground mt-1">Manage your identity and view your stats.</p>

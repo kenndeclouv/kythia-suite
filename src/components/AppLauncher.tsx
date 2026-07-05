@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import ReactMarkdown from "react-markdown";
 import { Button } from "./ui/button";
 import { useGamification } from "../hooks/useGamification";
+import { useAppReleases, compareSemver } from "../hooks/useAppReleases";
 
 import {
   Dialog,
@@ -21,15 +22,6 @@ import {
 import { Loader2, FileText, Bolt, FolderOpen, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-interface Release {
-  id: number;
-  name: string;
-  tag_name: string;
-  published_at: string;
-  assets: any[];
-  body?: string;
-}
-
 export interface AppLauncherProps {
   appId: string;       // "kythia-workspace"
   repoOwner: string;   // "kenndeclouv"
@@ -39,168 +31,21 @@ export interface AppLauncherProps {
   comingSoon?: boolean; // If true, disables fetching and sets button to COMING SOON
 }
 
-// Compare two semver strings (with optional 'v' prefix). Returns positive if a > b.
-function compareSemver(a: string, b: string): number {
-  const parse = (v: string) => v.replace(/^v/, '').split('.').map(n => parseInt(n) || 0);
-  const [aMaj, aMin, aPat] = parse(a);
-  const [bMaj, bMin, bPat] = parse(b);
-  return aMaj !== bMaj ? aMaj - bMaj : aMin !== bMin ? aMin - bMin : aPat - bPat;
-}
-
-// Merge installed version into releases list if it's not already there
-function mergeInstalledVersion(releases: Release[], installedVersion: string | null): Release[] {
-  if (!installedVersion) return releases;
-  const alreadyExists = releases.some(r => r.tag_name === installedVersion);
-  if (alreadyExists) return releases;
-
-  const localRelease: Release = {
-    id: -1,
-    name: installedVersion,
-    tag_name: installedVersion,
-    published_at: new Date().toISOString(),
-    assets: [],
-    body: '(Locally installed — not yet released on GitHub)',
-  };
-
-  // Insert in correct semver order (descending)
-  const result = [...releases];
-  const insertIdx = result.findIndex(r => compareSemver(installedVersion, r.tag_name) > 0);
-  if (insertIdx === -1) {
-    result.push(localRelease);
-  } else {
-    result.splice(insertIdx, 0, localRelease);
-  }
-  return result;
-}
-
 export function AppLauncher({ appId, repoOwner, repoName, appName, bgImage, comingSoon }: AppLauncherProps) {
   const { playSoundEffect } = useGamification();
-  const [releases, setReleases] = useState<Release[]>([]);
-  const [selectedVersion, setSelectedVersion] = useState<string>("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [installedVersion, setInstalledVersion] = useState<string | null>(null);
   const [isInstalling, setIsInstalling] = useState(false);
-  const [isRunning, setIsRunning] = useState(false);
-  const [isComingSoon, setIsComingSoon] = useState(comingSoon || false);
-  const [isOffline, setIsOffline] = useState(false); // No internet + no cache + not installed
-
-  useEffect(() => {
-    async function init() {
-      if (isComingSoon) {
-        setIsLoading(false);
-        return;
-      }
-
-      // 1. Check installed version & running state
-      let currentVersion: string | null = null;
-      try {
-        currentVersion = await invoke<string | null>("get_app_version", { appId, appName });
-        setInstalledVersion(currentVersion);
-        setIsRunning(await invoke<boolean>("is_app_running", { appId }));
-      } catch (error) {
-        console.error("Install check failed:", error);
-        setInstalledVersion(null);
-        setIsRunning(false);
-      }
-
-      const CACHE_KEY = `kythia_releases_${appId}`;
-      const CACHE_EXPIRY = 6 * 60 * 60 * 1000; // 6 hours
-
-      // Helper: merge & apply a release list to state
-      const applyReleases = (rawReleases: Release[]) => {
-        const merged = mergeInstalledVersion(rawReleases.slice(0, 7), currentVersion);
-        setReleases(merged);
-        setSelectedVersion(currentVersion ?? (merged[0]?.tag_name ?? ''));
-      };
-
-      // Helper: handle 404 (repo not public yet, may have local install)
-      const handle404 = () => {
-        if (currentVersion === null) {
-          setIsComingSoon(true);
-        } else {
-          setIsComingSoon(false);
-          applyReleases([]);
-        }
-      };
-
-      // 2. Read cache — store data regardless of freshness so stale fallback works
-      let cachedData: Release[] | null = null;
-      let isCacheValid = false;
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const isFresh = Date.now() - parsed.timestamp < CACHE_EXPIRY;
-          if (isFresh && parsed.is404) { handle404(); setIsLoading(false); return; }
-          if (!parsed.is404) {
-            cachedData = parsed.data; // keep even if stale — used as fetch-error fallback
-            isCacheValid = isFresh;
-          }
-        }
-      } catch { }
-
-      // 3. Serve from fresh cache if available
-      if (isCacheValid && cachedData) {
-        applyReleases(cachedData);
-        setIsLoading(false);
-        return;
-      }
-
-      // 4. Fetch from GitHub
-      try {
-        const raw = await invoke<string>('fetch_github_releases', { repoOwner, repoName });
-        const colonIdx = raw.indexOf(':');
-        const status = parseInt(raw.slice(0, colonIdx));
-        const body = raw.slice(colonIdx + 1);
-
-        if (status === 404) {
-          handle404();
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ data: [], is404: true, timestamp: Date.now() }));
-        } else if (status >= 200 && status < 300) {
-          const data: Release[] = JSON.parse(body);
-          applyReleases(data);
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ data: data.slice(0, 7), is404: false, timestamp: Date.now() }));
-        } else {
-          throw new Error(`GitHub API error: ${status}`);
-        }
-      } catch (fetchError) {
-        console.error("Error fetching releases:", fetchError);
-        if (cachedData) {
-          // Stale cache fallback (now actually reachable — was dead code before)
-          applyReleases(cachedData);
-          toast.info("Offline mode: Using cached versions", { duration: 5000 });
-        } else if (currentVersion !== null) {
-          // No cache, but app IS installed — show it so user can still PLAY
-          applyReleases([]);
-          setIsOffline(true);
-        } else {
-          // No cache, not installed, no internet
-          setIsOffline(true);
-        }
-      }
-
-      setIsLoading(false);
-    }
-    init();
-
-    if (isComingSoon) return;
-
-    // Polling for is_app_running and installed version (auto-refresh)
-    let isPolling = false;
-    const interval = setInterval(async () => {
-      if (isComingSoon || isPolling) return;
-      isPolling = true;
-      try {
-        const running = await invoke<boolean>("is_app_running", { appId });
-        setIsRunning(running);
-
-        const version = await invoke<string | null>("get_app_version", { appId, appName });
-        setInstalledVersion(version);
-      } catch (e) { }
-      finally { isPolling = false; }
-    }, 15000); // 15s interval — less pressure on the Rust thread pool
-    return () => clearInterval(interval);
-  }, [appId, appName, repoOwner, repoName, isComingSoon]);
+  
+  const {
+    releases,
+    selectedVersion,
+    setSelectedVersion,
+    isLoading,
+    installedVersion,
+    setInstalledVersion,
+    isRunning,
+    isOffline,
+    isComingSoon
+  } = useAppReleases({ appId, repoOwner, repoName, appName, comingSoon });
 
   const handlePlay = async () => {
     if (isInstalling) return;
@@ -275,7 +120,7 @@ export function AppLauncher({ appId, repoOwner, repoName, appName, bgImage, comi
   }
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-background overflow-hidden relative rounded-xl">
+    <div className="flex-1 flex flex-col h-full bg-background overflow-hidden relative rounded-xl animate-in fade-in duration-500">
       {/* Background Image / Banner */}
       <div className="absolute inset-0 z-0 bg-background">
         <img

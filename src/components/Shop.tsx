@@ -56,7 +56,7 @@ export function Shop() {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full animate-in fade-in duration-500">
       <div className="flex items-center justify-between mb-8 pb-6 border-b border-border/50">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Coin Store</h2>

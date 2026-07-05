@@ -57,6 +57,10 @@
 
   body {
     @apply bg-background text-foreground overscroll-none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    cursor: default;
     background-image: 
       radial-gradient(circle at top right, oklch(0.525 0.223 3.958 / 0.1), transparent 40%),
       linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
@@ -75,6 +79,12 @@
 
   html {
     @apply font-sans overscroll-none;
+  }
+
+  input, textarea, [contenteditable="true"], .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
   }
 }
 

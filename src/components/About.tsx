@@ -11,11 +11,11 @@ export function About() {
   }, []);
 
   return (
-    <div className="w-full">
+    <div className="w-full animate-in fade-in duration-500">
       <div className="space-y-12 pb-10 max-w-4xl">
         <section>
           <img src={kythiaLogo} alt="Kythia Logo" className="w-[128px] h-[128px] mb-4" />
-          
+
           <div className="flex items-center gap-4">
             <div>
               <h3 className="text-3xl font-extrabold tracking-tight text-foreground">Kythia Suite</h3>
