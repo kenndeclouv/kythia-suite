@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 @import "shadcn/tailwind.css";
 /* @import "@fontsource-variable/geist"; */
 @import "@fontsource-variable/inter";
@@ -55,7 +56,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overscroll-none;
     background-image: 
       radial-gradient(circle at top right, oklch(0.525 0.223 3.958 / 0.1), transparent 40%),
       linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
@@ -73,7 +74,7 @@
   }
 
   html {
-    @apply font-sans;
+    @apply font-sans overscroll-none;
   }
 }
 
