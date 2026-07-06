@@ -331,8 +331,7 @@ pub fn start_time_tracker(app: tauri::AppHandle) {
                 {
                     newly_unlocked.push(("night_owl".to_string(), 250, 50));
                 }
-                if hour >= 4
-                    && hour < 7
+                if (4..7).contains(&hour)
                     && !data
                         .unlocked_achievements
                         .contains(&"early_bird".to_string())

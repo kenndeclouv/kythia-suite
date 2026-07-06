@@ -101,7 +101,9 @@ pub async fn get_app_version(app_id: String, app_name: String) -> Option<String>
         }
 
         None
-    }).await.unwrap_or(None)
+    })
+    .await
+    .unwrap_or(None)
 }
 
 #[tauri::command]
@@ -174,7 +176,9 @@ pub async fn is_app_running(app_id: String) -> bool {
             return stdout.contains(&exe_name);
         }
         false
-    }).await.unwrap_or(false)
+    })
+    .await
+    .unwrap_or(false)
 }
 
 #[tauri::command]
@@ -254,8 +258,14 @@ pub fn open_app_folder(app_id: String, app_name: String) -> Result<(), String> {
 
 /// Fetch GitHub releases via reqwest (system network stack, bypasses WebView2)
 #[tauri::command]
-pub async fn fetch_github_releases(repo_owner: String, repo_name: String) -> Result<String, String> {
-    let url = format!("https://api.github.com/repos/{}/{}/releases", repo_owner, repo_name);
+pub async fn fetch_github_releases(
+    repo_owner: String,
+    repo_name: String,
+) -> Result<String, String> {
+    let url = format!(
+        "https://api.github.com/repos/{}/{}/releases",
+        repo_owner, repo_name
+    );
     let client = reqwest::Client::builder()
         .user_agent("kythia-suite/1.0")
         .timeout(std::time::Duration::from_secs(10))

@@ -3,10 +3,23 @@ pub mod gamification;
 pub mod settings;
 
 use tauri::Manager;
+use tauri_plugin_log::{RotationStrategy, Target, TargetKind};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(
+            tauri_plugin_log::Builder::new()
+                .targets([
+                    Target::new(TargetKind::Stdout),
+                    Target::new(TargetKind::LogDir {
+                        file_name: Some("app.log".into()),
+                    }),
+                    Target::new(TargetKind::Webview),
+                ])
+                .rotation_strategy(RotationStrategy::KeepAll)
+                .build(),
+        )
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_fs::init())
@@ -78,8 +91,8 @@ pub fn run() {
 
             Ok(())
         })
-        .on_window_event(|window, event| match event {
-            tauri::WindowEvent::CloseRequested { api, .. } => {
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 if window.label() == "main" {
                     let settings = crate::settings::get_settings().unwrap_or_default();
                     if settings.close_to_tray {
@@ -90,7 +103,6 @@ pub fn run() {
                     }
                 }
             }
-            _ => {}
         })
         .invoke_handler(tauri::generate_handler![
             gamification::get_gamification_data,

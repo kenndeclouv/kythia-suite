@@ -1,6 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,7 +18,7 @@ const outDir = path.join(rootDir, 'releases');
 
 // Create releases directory if it doesn't exist
 if (!fs.existsSync(outDir)) {
-  fs.mkdirSync(outDir, { recursive: true });
+	fs.mkdirSync(outDir, { recursive: true });
 }
 
 // 1. Rename and move MSI
@@ -28,10 +28,10 @@ const msiOldPath = path.join(msiDir, msiOldName);
 const msiNewPath = path.join(outDir, msiNewName);
 
 if (fs.existsSync(msiOldPath)) {
-  fs.copyFileSync(msiOldPath, msiNewPath);
-  console.log(`✅ Copied MSI to: releases/${msiNewName}`);
+	fs.copyFileSync(msiOldPath, msiNewPath);
+	console.log(`✅ Copied MSI to: releases/${msiNewName}`);
 } else {
-  console.log(`⚠️ Could not find MSI at ${msiOldPath}`);
+	console.log(`⚠️ Could not find MSI at ${msiOldPath}`);
 }
 
 // 2. Rename and move raw EXE as Portable
@@ -41,10 +41,10 @@ const exeOldPath = path.join(releaseDir, exeOldName);
 const exeNewPath = path.join(outDir, exeNewName);
 
 if (fs.existsSync(exeOldPath)) {
-  fs.copyFileSync(exeOldPath, exeNewPath);
-  console.log(`✅ Copied Portable EXE to: releases/${exeNewName}`);
+	fs.copyFileSync(exeOldPath, exeNewPath);
+	console.log(`✅ Copied Portable EXE to: releases/${exeNewName}`);
 } else {
-  console.log(`⚠️ Could not find raw EXE at ${exeOldPath}`);
+	console.log(`⚠️ Could not find raw EXE at ${exeOldPath}`);
 }
 // 3. Get Updater Signature
 let sigOldName = `Kythia Suite_${version}_x64_en-US.msi.sig`;
@@ -52,37 +52,39 @@ let sigOldPath = path.join(msiDir, sigOldName);
 let isNsis = false;
 
 if (!fs.existsSync(sigOldPath)) {
-  const nsisSigName = `Kythia Suite_${version}_x64-setup.exe.sig`;
-  if (fs.existsSync(path.join(bundleDir, 'nsis', nsisSigName))) {
-    sigOldName = nsisSigName;
-    sigOldPath = path.join(bundleDir, 'nsis', nsisSigName);
-    isNsis = true;
-  }
+	const nsisSigName = `Kythia Suite_${version}_x64-setup.exe.sig`;
+	if (fs.existsSync(path.join(bundleDir, 'nsis', nsisSigName))) {
+		sigOldName = nsisSigName;
+		sigOldPath = path.join(bundleDir, 'nsis', nsisSigName);
+		isNsis = true;
+	}
 }
 
-let signature = "";
+let signature = '';
 if (fs.existsSync(sigOldPath)) {
-  signature = fs.readFileSync(sigOldPath, 'utf8').trim();
+	signature = fs.readFileSync(sigOldPath, 'utf8').trim();
 }
 
 if (signature) {
-  const updateJson = {
-    version: `v${version}`,
-    notes: `Release v${version}`,
-    pub_date: new Date().toISOString(),
-    platforms: {
-      "windows-x86_64": {
-        signature: signature,
-        url: `https://github.com/kenndeclouv/kythia-suite/releases/download/v${version}/${isNsis ? exeNewName : msiNewName}`
-      }
-    }
-  };
-  
-  const updateJsonPath = path.join(outDir, 'update.json');
-  fs.writeFileSync(updateJsonPath, JSON.stringify(updateJson, null, 2));
-  console.log(`✅ Generated update.json at: releases/update.json`);
+	const updateJson = {
+		version: `v${version}`,
+		notes: `Release v${version}`,
+		pub_date: new Date().toISOString(),
+		platforms: {
+			'windows-x86_64': {
+				signature: signature,
+				url: `https://github.com/kenndeclouv/kythia-suite/releases/download/v${version}/${isNsis ? exeNewName : msiNewName}`,
+			},
+		},
+	};
+
+	const updateJsonPath = path.join(outDir, 'update.json');
+	fs.writeFileSync(updateJsonPath, JSON.stringify(updateJson, null, 2));
+	console.log(`✅ Generated update.json at: releases/update.json`);
 } else {
-  console.log(`⚠️ Skipping update.json generation because signature file was not found.`);
+	console.log(
+		`⚠️ Skipping update.json generation because signature file was not found.`,
+	);
 }
 
 console.log('🎉 Done organizing build files!');

@@ -49,181 +49,201 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
+	* {
+		@apply border-border outline-ring/50;
+	}
 
-  body {
-    @apply bg-background text-foreground overscroll-none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-user-drag: none;
-    cursor: default;
-    background-image: 
-      radial-gradient(circle at top right, oklch(0.525 0.223 3.958 / 0.1), transparent 40%),
-      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-    background-size: 100% 100%, 32px 32px, 32px 32px;
-    background-position: top right, 0 0, 0 0;
-    background-attachment: fixed;
-  }
+	body {
+		@apply bg-background text-foreground overscroll-none;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-user-drag: none;
+		cursor: default;
+		background-image:
+			radial-gradient(
+				circle at top right,
+				oklch(0.525 0.223 3.958 / 0.1),
+				transparent 40%
+			),
+			linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+		background-size:
+			100% 100%,
+			32px 32px,
+			32px 32px;
+		background-position:
+			top right,
+			0 0,
+			0 0;
+		background-attachment: fixed;
+	}
 
-  .dark body {
-    background-image: 
-      radial-gradient(circle at top right, oklch(0.525 0.223 3.958 / 0.2), transparent 40%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  }
+	.dark body {
+		background-image:
+			radial-gradient(
+				circle at top right,
+				oklch(0.525 0.223 3.958 / 0.2),
+				transparent 40%
+			),
+			linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+	}
 
-  html {
-    @apply font-sans overscroll-none;
-  }
+	html {
+		@apply font-sans overscroll-none;
+	}
 
-  input, textarea, [contenteditable="true"], .selectable {
-    user-select: text;
-    -webkit-user-select: text;
-    cursor: text;
-  }
+	input,
+	textarea,
+	[contenteditable="true"],
+	.selectable {
+		user-select: text;
+		-webkit-user-select: text;
+		cursor: text;
+	}
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0.008 326);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0.008 326);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0.008 326);
-  --primary: oklch(0.525 0.223 3.958);
-  --primary-foreground: oklch(0.971 0.014 343.198);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.96 0.003 325.6);
-  --muted-foreground: oklch(0.542 0.034 322.5);
-  --accent: oklch(0.96 0.003 325.6);
-  --accent-foreground: oklch(0.212 0.019 322.12);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0.005 325.62);
-  --input: oklch(0.922 0.005 325.62);
-  --ring: oklch(0.711 0.019 323.02);
-  --chart-1: oklch(0.823 0.12 346.018);
-  --chart-2: oklch(0.656 0.241 354.308);
-  --chart-3: oklch(0.592 0.249 0.584);
-  --chart-4: oklch(0.525 0.223 3.958);
-  --chart-5: oklch(0.459 0.187 3.815);
-  --radius: 0.875rem;
-  --sidebar: var(--theme-sidebar-light, oklch(0.985 0 0));
-  --sidebar-foreground: oklch(0.145 0.008 326);
-  --sidebar-primary: oklch(0.592 0.249 0.584);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
-  --sidebar-accent: var(--theme-sidebar-accent-light, oklch(0.96 0.003 325.6));
-  --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
-  --sidebar-border: oklch(0.922 0.005 325.62);
-  --sidebar-ring: oklch(0.711 0.019 323.02);
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0.008 326);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0.008 326);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0.008 326);
+	--primary: oklch(0.525 0.223 3.958);
+	--primary-foreground: oklch(0.971 0.014 343.198);
+	--secondary: oklch(0.967 0.001 286.375);
+	--secondary-foreground: oklch(0.21 0.006 285.885);
+	--muted: oklch(0.96 0.003 325.6);
+	--muted-foreground: oklch(0.542 0.034 322.5);
+	--accent: oklch(0.96 0.003 325.6);
+	--accent-foreground: oklch(0.212 0.019 322.12);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0.005 325.62);
+	--input: oklch(0.922 0.005 325.62);
+	--ring: oklch(0.711 0.019 323.02);
+	--chart-1: oklch(0.823 0.12 346.018);
+	--chart-2: oklch(0.656 0.241 354.308);
+	--chart-3: oklch(0.592 0.249 0.584);
+	--chart-4: oklch(0.525 0.223 3.958);
+	--chart-5: oklch(0.459 0.187 3.815);
+	--radius: 0.875rem;
+	--sidebar: var(--theme-sidebar-light, oklch(0.985 0 0));
+	--sidebar-foreground: oklch(0.145 0.008 326);
+	--sidebar-primary: oklch(0.592 0.249 0.584);
+	--sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+	--sidebar-accent: var(--theme-sidebar-accent-light, oklch(0.96 0.003 325.6));
+	--sidebar-accent-foreground: oklch(0.212 0.019 322.12);
+	--sidebar-border: oklch(0.922 0.005 325.62);
+	--sidebar-ring: oklch(0.711 0.019 323.02);
 }
 
 button {
-  cursor: pointer;
+	cursor: pointer;
 }
 
 /* Custom scrollbar for WebKit browsers */
 ::-webkit-scrollbar {
-  width: 8px;
+	width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: none;
+	background: var(--accent);
+	border-radius: none;
 }
 
 /* Promote scrollable containers to their own compositor layer for smooth scrolling */
 main {
-  will-change: scroll-position;
-  -webkit-overflow-scrolling: touch;
+	will-change: scroll-position;
+	-webkit-overflow-scrolling: touch;
 }
 
 .dark {
-  --background: oklch(0.145 0.008 326);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.212 0.019 322.12);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.212 0.019 322.12);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.459 0.187 3.815);
-  --primary-foreground: oklch(0.971 0.014 343.198);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.263 0.024 320.12);
-  --muted-foreground: oklch(0.711 0.019 323.02);
-  --accent: oklch(0.263 0.024 320.12);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.542 0.034 322.5);
-  --chart-1: oklch(0.823 0.12 346.018);
-  --chart-2: oklch(0.656 0.241 354.308);
-  --chart-3: oklch(0.592 0.249 0.584);
-  --chart-4: oklch(0.525 0.223 3.958);
-  --chart-5: oklch(0.459 0.187 3.815);
-  --sidebar: var(--theme-sidebar-dark, oklch(0.212 0.019 322.12));
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.656 0.241 354.308);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
-  --sidebar-accent: var(--theme-sidebar-accent-dark, oklch(0.263 0.024 320.12));
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.542 0.034 322.5);
+	--background: oklch(0.145 0.008 326);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.212 0.019 322.12);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.212 0.019 322.12);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.459 0.187 3.815);
+	--primary-foreground: oklch(0.971 0.014 343.198);
+	--secondary: oklch(0.274 0.006 286.033);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.263 0.024 320.12);
+	--muted-foreground: oklch(0.711 0.019 323.02);
+	--accent: oklch(0.263 0.024 320.12);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.542 0.034 322.5);
+	--chart-1: oklch(0.823 0.12 346.018);
+	--chart-2: oklch(0.656 0.241 354.308);
+	--chart-3: oklch(0.592 0.249 0.584);
+	--chart-4: oklch(0.525 0.223 3.958);
+	--chart-5: oklch(0.459 0.187 3.815);
+	--sidebar: var(--theme-sidebar-dark, oklch(0.212 0.019 322.12));
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.656 0.241 354.308);
+	--sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+	--sidebar-accent: var(--theme-sidebar-accent-dark, oklch(0.263 0.024 320.12));
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.542 0.034 322.5);
 }
 
-@keyframes slide { 
-  from { transform: translateX(0); } 
-  to { transform: translateX(100%); } 
+@keyframes slide {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(100%);
+	}
 }
 
 /* Liquid Glass Component */
 .liquid-glass {
-    position: relative;
-    background: rgba(255, 255, 255, 0.08);
-    isolation: isolate;
+	position: relative;
+	background: rgba(255, 255, 255, 0.08);
+	isolation: isolate;
 }
 
 .dark .liquid-glass {
-    background: rgba(255, 255, 255, 0.05);
+	background: rgba(255, 255, 255, 0.05);
 }
 
 /* Specular highlight layer top-edge glass shine + subtle inner glow */
 .liquid-glass::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
-        inset -1px 0 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 4px 8px 0 rgba(255, 255, 255, 0.08);
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	box-shadow:
+		inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55),
+		inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+		inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
+		inset -1px 0 0 0 rgba(255, 255, 255, 0.08),
+		inset 0 4px 8px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Backdrop + liquid displacement layer */
 .liquid-glass::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    -webkit-backdrop-filter: blur(4px) saturate(1) brightness(1.05);
-    backdrop-filter: blur(4px) saturate(1) brightness(1.05);
-    -webkit-filter: url(#liquid-glass-filter);
-    filter: url(#liquid-glass-filter);
-    overflow: hidden;
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	-webkit-backdrop-filter: blur(4px) saturate(1) brightness(1.05);
+	backdrop-filter: blur(4px) saturate(1) brightness(1.05);
+	-webkit-filter: url(#liquid-glass-filter);
+	filter: url(#liquid-glass-filter);
+	overflow: hidden;
 }
