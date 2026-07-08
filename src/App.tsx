@@ -21,6 +21,9 @@ const Settings = React.lazy(() =>
 const About = React.lazy(() =>
 	import('./components/About').then((m) => ({ default: m.About })),
 );
+const Help = React.lazy(() =>
+	import('./components/Help').then((m) => ({ default: m.Help })),
+);
 const Shop = React.lazy(() =>
 	import('./components/Shop').then((m) => ({ default: m.Shop })),
 );
@@ -47,6 +50,9 @@ const Control = React.lazy(() =>
 );
 const Api = React.lazy(() =>
 	import('./components/Api').then((m) => ({ default: m.Api })),
+);
+const Snappy = React.lazy(() =>
+	import('./components/Snappy').then((m) => ({ default: m.Snappy })),
 );
 const Gallery = React.lazy(() =>
 	import('./components/Gallery').then((m) => ({ default: m.Gallery })),
@@ -262,6 +268,14 @@ function App() {
 									}
 								/>
 								<Route
+									path="/snappy"
+									element={
+										<MainWindow>
+											<Snappy />
+										</MainWindow>
+									}
+								/>
+								<Route
 									path="/profile"
 									element={
 										<MainWindow>
@@ -290,6 +304,14 @@ function App() {
 									element={
 										<MainWindow>
 											<About />
+										</MainWindow>
+									}
+								/>
+								<Route
+									path="/help"
+									element={
+										<MainWindow>
+											<Help />
 										</MainWindow>
 									}
 								/>

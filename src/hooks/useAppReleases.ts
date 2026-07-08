@@ -202,7 +202,7 @@ export function useAppReleases({
 					// No cache, but app IS installed — show it so user can still PLAY
 					applyReleases([]);
 				}
-				
+
 				setIsOffline(true);
 			} finally {
 				if (isMounted) setIsLoading(false);

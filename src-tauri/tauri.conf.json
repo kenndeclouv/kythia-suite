@@ -1,11 +1,11 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
 	"productName": "Kythia Suite",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"identifier": "com.kenndeclouv.kythia-suite",
 	"build": {
 		"beforeDevCommand": "bun run dev",
-		"devUrl": "http://localhost:1420",
+		"devUrl": "http://localhost:2701",
 		"beforeBuildCommand": "bun run build",
 		"frontendDist": "../dist"
 	},

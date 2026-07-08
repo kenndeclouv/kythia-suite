@@ -1,6 +1,6 @@
 [package]
 name = "kythia-suite"
-version = "0.1.0"
+version = "0.2.0"
 description = "Kythia Suite is the central hub and application launcher for the entire Kythia app ecosystem"
 authors = ["kenndeclouv"]
 edition = "2021"

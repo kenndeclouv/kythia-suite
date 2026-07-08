@@ -11,7 +11,9 @@ import { Label } from './ui/label';
 import {
 	Select,
 	SelectContent,
+	SelectGroup,
 	SelectItem,
+	SelectLabel,
 	SelectTrigger,
 	SelectValue,
 } from './ui/select';
@@ -210,14 +212,27 @@ export function Settings({ onSettingsSaved }: SettingsProps) {
 							Theme
 						</Label>
 						<div>
-							<Select value={theme} onValueChange={setTheme}>
-								<SelectTrigger id="theme">
+							<Select
+								value={theme}
+								onValueChange={(v) => v && setTheme(v)}
+								items={{ dark: 'Dark', light: 'Light', system: 'System' }}
+							>
+								<SelectTrigger id="theme" className="w-[180px]">
 									<SelectValue placeholder="Select theme" />
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="dark">Dark</SelectItem>
-									<SelectItem value="light">Light</SelectItem>
-									<SelectItem value="system">System</SelectItem>
+									<SelectGroup>
+										<SelectLabel>Themes</SelectLabel>
+										<SelectItem value="dark" label="Dark">
+											Dark
+										</SelectItem>
+										<SelectItem value="light" label="Light">
+											Light
+										</SelectItem>
+										<SelectItem value="system" label="System">
+											System
+										</SelectItem>
+									</SelectGroup>
 								</SelectContent>
 							</Select>
 						</div>
@@ -225,7 +240,7 @@ export function Settings({ onSettingsSaved }: SettingsProps) {
 				</div>
 			</section>
 
-			<section className="border-t border-border/70 pt-8">
+			<section className="border-t border-border/70 pt-8 mt-1">
 				<div className="mb-6">
 					<h3 className="text-2xl font-semibold tracking-tight">
 						System Tray & Startup

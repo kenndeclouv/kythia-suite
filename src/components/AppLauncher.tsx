@@ -138,7 +138,7 @@ export function AppLauncher({
 	}
 
 	return (
-		<div className="flex-1 flex flex-col h-full bg-background overflow-hidden relative rounded-xl animate-in fade-in duration-500">
+		<div className="flex-1 flex flex-col h-full bg-background overflow-hidden relative rounded-2xl animate-in fade-in duration-500">
 			{/* Background Image / Banner */}
 			<div className="absolute inset-0 z-0 bg-background">
 				<img
@@ -197,49 +197,50 @@ export function AppLauncher({
 									</div>
 								) : (
 									<DropdownMenu>
-										<DropdownMenuTrigger asChild>
-											<button className="w-full bg-[#2a2a2a] hover:bg-[#3a3a3a] text-white rounded-xl h-14 sm:h-16 border-b-[5px] border-b-black/50 transition-all flex items-center justify-between px-5 shadow-[0_0_20px_rgba(0,0,0,0.4)] outline-none active:border-b-0 active:translate-y-[5px] active:shadow-none data-[state=open]:border-b-0 data-[state=open]:translate-y-[5px] data-[state=open]:shadow-none">
-												<div className="flex flex-col items-start overflow-hidden flex-1">
-													<div className="flex items-center gap-2 mb-0.5">
-														<span className="text-[10px] font-black uppercase tracking-widest opacity-60">
-															Version
-														</span>
-														{releases.find(
-															(r) => r.tag_name === selectedVersion,
-														)?.id === -1 && (
-															<span className="text-[8px] bg-orange-500/20 text-orange-400 px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
-																Local
-															</span>
-														)}
-														{releases.filter((r) => r.id !== -1)[0]
-															?.tag_name === selectedVersion && (
-															<span className="text-[8px] bg-[#3b719f]/20 text-[#60a5fa] px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
-																Latest
-															</span>
-														)}
-														{installedVersion === selectedVersion && (
-															<span className="text-[8px] bg-[#3e8e41]/20 text-[#4CAF50] px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
-																Installed
-															</span>
-														)}
-													</div>
-													<span className="font-black text-lg sm:text-xl leading-none truncate w-full text-left">
-														{selectedVersion || 'Select version'}
+										<DropdownMenuTrigger
+											render={
+												<button className="w-full bg-[#2a2a2a] hover:bg-[#3a3a3a] text-white rounded-xl h-14 sm:h-16 border-b-[5px] border-b-black/50 transition-all flex items-center justify-between px-5 shadow-[0_0_20px_rgba(0,0,0,0.4)] outline-none active:border-b-0 active:translate-y-[5px] active:shadow-none data-[popup-open]:border-b-0 data-[popup-open]:translate-y-[5px] data-[popup-open]:shadow-none" />
+											}
+										>
+											<div className="flex flex-col items-start overflow-hidden flex-1">
+												<div className="flex items-center gap-2 mb-0.5">
+													<span className="text-[10px] font-black uppercase tracking-widest opacity-60">
+														Version
 													</span>
+													{releases.find((r) => r.tag_name === selectedVersion)
+														?.id === -1 && (
+														<span className="text-[8px] bg-orange-500/20 text-orange-400 px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
+															Local
+														</span>
+													)}
+													{releases.filter((r) => r.id !== -1)[0]?.tag_name ===
+														selectedVersion && (
+														<span className="text-[8px] bg-[#3b719f]/20 text-[#60a5fa] px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
+															Latest
+														</span>
+													)}
+													{installedVersion === selectedVersion && (
+														<span className="text-[8px] bg-[#3e8e41]/20 text-[#4CAF50] px-1.5 py-0.5 rounded-sm font-bold leading-none uppercase">
+															Installed
+														</span>
+													)}
 												</div>
-												<svg
-													xmlns="http://www.w3.org/2000/svg"
-													className="w-4 h-4 opacity-60 shrink-0 ml-2 rotate-180"
-													viewBox="0 0 24 24"
-													fill="none"
-													stroke="currentColor"
-													strokeWidth="2.5"
-													strokeLinecap="round"
-													strokeLinejoin="round"
-												>
-													<polyline points="6 9 12 15 18 9" />
-												</svg>
-											</button>
+												<span className="font-black text-lg sm:text-xl leading-none truncate w-full text-left">
+													{selectedVersion || 'Select version'}
+												</span>
+											</div>
+											<svg
+												xmlns="http://www.w3.org/2000/svg"
+												className="w-4 h-4 opacity-60 shrink-0 ml-2 rotate-180"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												strokeWidth="2.5"
+												strokeLinecap="round"
+												strokeLinejoin="round"
+											>
+												<polyline points="6 9 12 15 18 9" />
+											</svg>
 										</DropdownMenuTrigger>
 										<DropdownMenuContent
 											align="start"
@@ -330,10 +331,12 @@ export function AppLauncher({
 						{/* App Management Dropdown */}
 						{installedVersion !== null && (
 							<DropdownMenu>
-								<DropdownMenuTrigger asChild>
-									<Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl w-14 h-14 sm:w-16 sm:h-16 border-b-[5px] border-black/40 active:border-b-0 active:translate-y-[5px] data-[state=open]:border-b-0 data-[state=open]:translate-y-[5px] transition-all flex items-center justify-center shadow-[0_0_20px_rgba(220,38,38,0.2)] active:shadow-none data-[state=open]:shadow-none shrink-0">
-										<Bolt className="size-6 sm:size-7" />
-									</Button>
+								<DropdownMenuTrigger
+									render={
+										<Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl w-14 h-14 sm:w-16 sm:h-16 border-b-[5px] border-primary/40 transition-all flex items-center justify-center outline-none shadow-[0_0_20px_rgba(220,38,38,0.2)] active:border-b-0 active:translate-y-[5px] active:shadow-none data-[popup-open]:border-b-0 data-[popup-open]:translate-y-[5px] data-[popup-open]:shadow-none shrink-0" />
+									}
+								>
+									<Bolt className="size-6 sm:size-7" />
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									align="end"
@@ -365,7 +368,7 @@ export function AppLauncher({
 							<Dialog>
 								<DialogTrigger
 									render={
-										<Button className="bg-[#3b719f] hover:bg-[#4986b8] text-white rounded-xl w-14 h-14 sm:w-16 sm:h-16 border-b-[5px] border-[#224b6e] active:border-b-0 active:translate-y-[5px] transition-all flex items-center justify-center shadow-[0_0_20px_rgba(59,113,159,0.2)] active:shadow-none shrink-0" />
+										<Button className="bg-[#3b719f] hover:bg-[#4986b8] text-white rounded-xl w-14 h-14 sm:w-16 sm:h-16 border-b-[5px] border-[#224b6e] transition-all flex items-center justify-center outline-none shadow-[0_0_20px_rgba(59,113,159,0.2)] active:border-b-0 active:translate-y-[5px] active:shadow-none data-[popup-open]:border-b-0 data-[popup-open]:translate-y-[5px] data-[popup-open]:shadow-none shrink-0" />
 									}
 								>
 									<FileText className="size-6 sm:size-7" />

@@ -37,36 +37,60 @@ export class ErrorBoundary extends React.Component<
 	render() {
 		if (this.state.hasError) {
 			return (
-				<div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground p-6 animate-in fade-in duration-500">
-					<div className="max-w-md w-full bg-card/50 border border-destructive/20 rounded-3xl p-8 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
-						<div className="absolute top-0 left-0 w-full h-1 bg-destructive" />
+				<div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground p-6 animate-in fade-in duration-500 relative overflow-hidden">
+					<div className="max-w-lg w-full bg-white/60 dark:bg-card/60 backdrop-blur-2xl border border-destructive/20 rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden relative z-10 group">
+						{/* Banner Image */}
+						<div className="h-48 w-full relative overflow-hidden bg-destructive/10">
+							<img
+								src="/error.webp"
+								alt="Error Banner"
+								className="w-full h-full object-cover transition-transform duration-700 grayscale mix-blend-overlay opacity-60 dark:opacity-80"
+							/>
+							<div className="absolute inset-0 bg-gradient-to-t from-white/90 via-destructive/20 to-destructive/10 dark:from-card/90 dark:via-destructive/40 dark:to-destructive/20" />
 
-						<div className="w-16 h-16 bg-destructive/10 rounded-2xl flex items-center justify-center mb-6">
-							<AlertTriangle className="w-8 h-8 text-destructive" />
+							<div className="absolute bottom-4 left-6 flex items-center gap-3">
+								<div className="w-12 h-12 bg-destructive/10 dark:bg-destructive/20 backdrop-blur-md rounded-2xl border border-destructive/30 flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.3)]">
+									<AlertTriangle className="w-6 h-6 text-destructive drop-shadow-md" />
+								</div>
+								<div>
+									<h1 className="text-2xl font-black tracking-tight text-foreground dark:text-white drop-shadow-md">
+										System Error
+									</h1>
+									<p className="text-xs font-bold uppercase tracking-widest text-destructive drop-shadow-sm">
+										Application Crashed
+									</p>
+								</div>
+							</div>
 						</div>
 
-						<h1 className="text-2xl font-black tracking-tight mb-2">
-							Something went wrong
-						</h1>
+						{/* Content Area */}
+						<div className="p-6 md:p-8 flex flex-col">
+							<p className="text-muted-foreground text-[15px] mb-6 leading-relaxed font-medium">
+								Kythia encountered an unexpected fatal error and could not
+								continue. The details have been logged automatically.
+							</p>
 
-						<p className="text-muted-foreground text-sm mb-8">
-							The application encountered an unexpected error. Please try
-							refreshing.
-						</p>
+							<div className="bg-destructive/5 dark:bg-black/50 rounded-xl p-4 w-full mb-8 text-left overflow-auto border border-destructive/20 max-h-48 shadow-inner relative group-hover:border-destructive/40 transition-colors">
+								{/* <div className="absolute top-0 right-0 px-3 py-1 bg-destructive/10 dark:bg-destructive/20 rounded-bl-xl text-[10px] font-bold text-destructive uppercase tracking-widest backdrop-blur-md">
+									Error Stack
+								</div> */}
+								<code className="text-[13px] text-destructive font-mono whitespace-pre-wrap leading-relaxed mt-4 block">
+									{this.state.error?.message || 'Unknown error occurred'}
+									{'\n\n'}
+									{this.state.error?.stack}
+								</code>
+							</div>
 
-						<div className="bg-background/50 rounded-lg p-4 w-full mb-8 text-left overflow-auto border border-border/50 max-h-32">
-							<code className="text-xs text-destructive/80 font-mono whitespace-pre-wrap">
-								{this.state.error?.message || 'Unknown error occurred'}
-							</code>
+							<div className="flex gap-4">
+								<Button
+									onClick={this.handleReset}
+									className="flex-1 h-14 rounded-xl font-black uppercase tracking-wider text-[15px] bg-destructive hover:bg-destructive/90 text-destructive-foreground border-b-[4px] border-red-900 active:border-b-0 active:translate-y-[4px] transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(220,38,38,0.3)] active:shadow-none"
+								>
+									<RefreshCw className="w-5 h-5" />
+									RELOAD KYTHIA
+								</Button>
+							</div>
 						</div>
-
-						<Button
-							onClick={this.handleReset}
-							className="w-full h-12 rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
-						>
-							<RefreshCw className="w-4 h-4" />
-							Reload Application
-						</Button>
 					</div>
 				</div>
 			);

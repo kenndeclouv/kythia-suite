@@ -1,12 +1,13 @@
-﻿import {
+import {
 	ArrowDownToLine,
+	CircleHelp,
+	ClipboardList,
 	CodeXml,
 	Combine,
 	Database,
 	Home,
 	Image as ImageIcon,
 	Info,
-	Power,
 	Settings,
 	Store,
 	Terminal,
@@ -130,7 +131,7 @@ export default function Sidebar() {
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 
-						<SidebarMenuItem>
+						{/* <SidebarMenuItem>
 							<SidebarMenuButton
 								isActive={path === '/control'}
 								onClick={() => navigate('/control')}
@@ -140,7 +141,7 @@ export default function Sidebar() {
 								<Power className="!size-5" />
 								<span className="text-[14px] font-medium">Kythia Control</span>
 							</SidebarMenuButton>
-						</SidebarMenuItem>
+						</SidebarMenuItem> */}
 
 						<SidebarMenuItem>
 							<SidebarMenuButton
@@ -179,12 +180,24 @@ export default function Sidebar() {
 								<span className="text-[14px] font-medium">Kythia API</span>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
+
+						<SidebarMenuItem>
+							<SidebarMenuButton
+								isActive={path === '/snappy'}
+								onClick={() => navigate('/snappy')}
+								tooltip="Snappy"
+								className="py-5"
+							>
+								<ClipboardList className="!size-5" />
+								<span className="text-[14px] font-medium">Kythia Snappy</span>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
 					</SidebarMenu>
 				</SidebarGroup>
 
 				<SidebarGroup className="mt-auto">
 					<div className="border-t border-border/50 mb-2"></div>
-					<SidebarMenu>
+					<SidebarMenu className="gap-1">
 						<SidebarMenuItem>
 							<SidebarMenuButton
 								isActive={path === '/shop'}
@@ -196,6 +209,17 @@ export default function Sidebar() {
 								<span className="text-[14px] font-medium text-amber-500">
 									Coin Store
 								</span>
+							</SidebarMenuButton>
+						</SidebarMenuItem>
+						<SidebarMenuItem>
+							<SidebarMenuButton
+								isActive={path === '/help'}
+								onClick={() => navigate('/help')}
+								tooltip="Help"
+								className="py-5"
+							>
+								<CircleHelp className="!size-5" />
+								<span className="text-[14px] font-medium">Help</span>
 							</SidebarMenuButton>
 						</SidebarMenuItem>
 						<SidebarMenuItem>
