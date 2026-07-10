@@ -2,6 +2,7 @@ import { openUrl } from '@tauri-apps/plugin-opener';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { check, type Update } from '@tauri-apps/plugin-updater';
 import Autoplay from 'embla-carousel-autoplay';
+import { Download, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -239,20 +240,7 @@ export function Home() {
 			{updateInfo && (
 				<div className="mb-6 bg-[#3e8e41]/10 border-[3px] border-[#3e8e41]/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
 					<div className="flex items-center gap-3 text-[#4CAF50]">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							className="w-8 h-8 shrink-0"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2.5"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-							<polyline points="7 10 12 15 17 10" />
-							<line x1="12" x2="12" y1="15" y2="3" />
-						</svg>
+						<Download className="w-8 h-8 shrink-0" />
 						<div className="flex flex-col justify-center">
 							<span className="font-black text-[15px] sm:text-[17px] tracking-wide">
 								NEW UPDATE AVAILABLE{' '}
@@ -377,20 +365,9 @@ export function Home() {
 						</svg>
 						<div className="text-white z-10 flex items-center justify-center pointer-events-none">
 							{isPlaying ? (
-								<div className="w-[10px] h-3 flex justify-between">
-									<div className="w-[3px] h-full bg-white rounded-[1px]" />
-									<div className="w-[3px] h-full bg-white rounded-[1px]" />
-								</div>
+								<Pause className="w-3.5 h-3.5 fill-white text-white" />
 							) : (
-								<svg
-									width="10"
-									height="12"
-									viewBox="0 0 12 14"
-									fill="white"
-									className="ml-1"
-								>
-									<path d="M0 0L12 7L0 14V0Z" />
-								</svg>
+								<Play className="w-3.5 h-3.5 fill-white text-white ml-0.5" />
 							)}
 						</div>
 					</div>

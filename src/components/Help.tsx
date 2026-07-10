@@ -78,11 +78,15 @@ export function Help() {
 		// Kythia Snappy
 		{
 			q: 'What is Kythia Snappy?',
-			a: 'Kythia Snappy is a lightning-fast, privacy-first clipboard manager for Windows. It automatically saves your copied text and images so you can retrieve them anytime via a global shortcut or from the system tray.',
+			a: 'Kythia Snappy is a lightning-fast, privacy-first productivity suite and clipboard manager for Windows. It automatically saves your copied text and images so you can retrieve them anytime via a global shortcut or from the system tray.',
+		},
+		{
+			q: 'Does Kythia Snappy support Screen OCR and Text Snippets?',
+			a: 'Yes! In addition to clipboard history, Kythia Snappy features built-in Screen OCR for extracting text directly from your screen, a Text Snippets & Text Expander manager for frequently used templates, and quick Emoji & Kaomoji pickers.',
 		},
 		{
 			q: 'Is my clipboard data private in Kythia Snappy?',
-			a: 'Completely. Kythia Snappy runs 100% locally — your clipboard history is stored in a local database on your machine and is never uploaded to any external server.',
+			a: 'Completely. Kythia Snappy runs 100% locally — your clipboard history, snippets, and OCR processing are stored and executed locally on your machine without leaving your device.',
 		},
 		{
 			q: 'How do I access my clipboard history with Kythia Snappy?',

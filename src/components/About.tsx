@@ -1,5 +1,13 @@
 import { getVersion } from '@tauri-apps/api/app';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import {
+	Code2,
+	Cpu,
+	ExternalLink,
+	Globe,
+	ShieldCheck,
+	Terminal,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import kythiaLogo from '../assets/kythia-app-logo.webp';
 
@@ -9,72 +17,166 @@ export function About() {
 	useEffect(() => {
 		getVersion()
 			.then((v) => setVersion(v))
-			.catch(() => {});
+			.catch(() => { });
 	}, []);
 
+	const links = [
+		{
+			title: 'Creator Website',
+			subtitle: 'kenndeclouv.com',
+			url: 'https://kenndeclouv.com',
+			icon: Globe,
+		},
+		{
+			title: 'Kythia Website',
+			subtitle: 'kythia.xyz',
+			url: 'https://kythia.xyz',
+			icon: Globe,
+		},
+		{
+			title: 'GitHub Profile',
+			subtitle: 'github.com/kenndeclouv',
+			url: 'https://github.com/kenndeclouv',
+			icon: Code2,
+		},
+		{
+			title: 'Source Code Repository',
+			subtitle: 'github.com/kenndeclouv/kythia-suite',
+			url: 'https://github.com/kenndeclouv/kythia-suite',
+			icon: Terminal,
+		},
+	];
+
 	return (
-		<div className="w-full animate-in fade-in duration-500">
-			<div className="space-y-12 pb-10 max-w-4xl">
-				<section>
-					<img
-						src={kythiaLogo}
-						alt="Kythia Logo"
-						className="w-[128px] h-[128px] mb-4"
-					/>
+		<div className="w-full animate-in fade-in duration-500 pb-12">
+			{/* Header Section */}
+			<div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-8 border-b border-border">
 
-					<div className="flex items-center gap-4">
-						<div>
-							<h3 className="text-3xl font-extrabold tracking-tight text-foreground">
-								Kythia Suite
-							</h3>
-							<p className="text-base text-muted-foreground font-medium mt-1">
-								Version {version}
-							</p>
-						</div>
+				<img
+					src={kythiaLogo}
+					alt="Kythia Suite Logo"
+					className="w-32 h-32 object-contain"
+				/>
+
+				<div className="space-y-1.5 flex-1">
+					<div className="flex items-center gap-3 flex-wrap">
+						<h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+							Kythia Suite
+						</h1>
+						<span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+							v{version}
+						</span>
 					</div>
-				</section>
+					<p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+						The unified desktop launcher and management command center for the
+						entire Kythia ecosystem.
+					</p>
+				</div>
+			</div>
 
-				<section className="space-y-6">
-					<div className="space-y-4">
-						<p className="leading-relaxed">
-							Kythia Suite is a collection of powerful tools for Windows. Built
-							with Rust and Tauri, it provides a seamless experience for your
-							everyday workflows directly from a beautiful UI.
+			{/* Core Specs Grid */}
+			<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8">
+				<div className="border border-border rounded-2xl p-4 bg-card/40 flex flex-col justify-between space-y-2">
+					<div className="flex items-center gap-2.5 text-muted-foreground">
+						<Cpu className="w-4 h-4 text-primary" />
+						<span className="text-xs font-bold uppercase tracking-wider">
+							Core Engine
+						</span>
+					</div>
+					<div>
+						<p className="font-bold text-foreground text-sm">Rust & Tauri v2</p>
+						<p className="text-xs text-muted-foreground mt-0.5">
+							Native performance & minimal memory footprint
 						</p>
-						<p className="leading-relaxed">
-							Designed as a sleek alternative to traditional, clunky utilities,
-							Kythia Suite focuses on raw speed, privacy, and an unmatched user
-							experience.
+					</div>
+				</div>
+
+				<div className="border border-border rounded-2xl p-4 bg-card/40 flex flex-col justify-between space-y-2">
+					<div className="flex items-center gap-2.5 text-muted-foreground">
+						<Terminal className="w-4 h-4 text-primary" />
+						<span className="text-xs font-bold uppercase tracking-wider">
+							Platform
+						</span>
+					</div>
+					<div>
+						<p className="font-bold text-foreground text-sm">
+							Windows Desktop
+						</p>
+						<p className="text-xs text-muted-foreground mt-0.5">
+							Optimized for modern Windows workflows
 						</p>
 					</div>
+				</div>
 
-					<div className="border-t pt-6 flex flex-col space-y-2">
-						<p className="text-foreground font-semibold">Useful links</p>
-						<div className="flex flex-col space-y-1">
-							<span
-								onClick={() => openUrl('https://kenndeclouv.com')}
-								className="text-primary hover:text-primary/80 transition-color duration-200 cursor-pointer"
-							>
-								kenndeclouv.com
-							</span>
-							<span
-								onClick={() => openUrl('https://github.com/kenndeclouv')}
-								className="text-primary hover:text-primary/80 transition-color duration-200 cursor-pointer"
-							>
-								github
-							</span>
-							<span
-								onClick={() =>
-									openUrl('https://github.com/kenndeclouv/kythia-suite')
-								}
-								className="text-primary hover:text-primary/80 transition-color duration-200 cursor-pointer"
-							>
-								view source
-							</span>
-						</div>
+				<div className="border border-border rounded-2xl p-4 bg-card/40 flex flex-col justify-between space-y-2">
+					<div className="flex items-center gap-2.5 text-muted-foreground">
+						<ShieldCheck className="w-4 h-4 text-primary" />
+						<span className="text-xs font-bold uppercase tracking-wider">
+							Privacy First
+						</span>
 					</div>
-				</section>
+					<div>
+						<p className="font-bold text-foreground text-sm">100% Offline Capable</p>
+						<p className="text-xs text-muted-foreground mt-0.5">
+							Zero telemetry or background tracking
+						</p>
+					</div>
+				</div>
+			</div>
+
+			{/* About Description Card */}
+			<div className="mt-8 border border-border rounded-2xl p-6 bg-card/40 space-y-4">
+				<h2 className="text-lg font-bold tracking-tight text-foreground">
+					About the Project
+				</h2>
+				<div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
+					<p>
+						Kythia Suite brings together all your Kythia developer tools —
+						Workspace, Data, Shell, Snappy, Convert, Downloader, and more — into
+						one streamlined interface.
+					</p>
+					<p>
+						Built from the ground up as a fast, clean alternative to bloated
+						traditional utilities, Kythia focuses on immediate startup times,
+						uncompromised privacy, and cohesive desktop ergonomics.
+					</p>
+				</div>
+			</div>
+
+			{/* Useful Links Section */}
+			<div className="mt-8 space-y-3">
+				<h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+					Official Resources
+				</h2>
+				<div className="border border-border rounded-2xl divide-y divide-border overflow-hidden bg-card/30">
+					{links.map((link) => {
+						const Icon = link.icon;
+						return (
+							<div
+								key={link.title}
+								onClick={() => openUrl(link.url)}
+								className="flex items-center justify-between p-4 hover:bg-accent/50 transition-colors cursor-pointer group"
+							>
+								<div className="flex items-center gap-3.5">
+									<div className="w-9 h-9 rounded-xl bg-muted/60 border border-border flex items-center justify-center text-foreground group-hover:text-primary transition-colors">
+										<Icon className="w-4 h-4" />
+									</div>
+									<div>
+										<p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+											{link.title}
+										</p>
+										<p className="text-xs text-muted-foreground">
+											{link.subtitle}
+										</p>
+									</div>
+								</div>
+								<ExternalLink className="w-4 h-4 text-muted-foreground opacity-60 group-hover:opacity-100 group-hover:text-primary transition-all" />
+							</div>
+						);
+					})}
+				</div>
 			</div>
 		</div>
 	);
 }
+

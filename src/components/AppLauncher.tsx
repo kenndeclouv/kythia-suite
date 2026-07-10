@@ -1,6 +1,14 @@
 import { invoke } from '@tauri-apps/api/core';
 import { openUrl } from '@tauri-apps/plugin-opener';
-import { Bolt, FileText, FolderOpen, Loader2, Trash2 } from 'lucide-react';
+import {
+	Bolt,
+	ChevronUp,
+	FileText,
+	FolderOpen,
+	Loader2,
+	Trash2,
+	WifiOff,
+} from 'lucide-react';
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { toast } from 'sonner';
@@ -53,8 +61,13 @@ export function AppLauncher({
 		isComingSoon,
 	} = useAppReleases({ appId, repoOwner, repoName, appName, comingSoon });
 
+	const selectedIsOlder =
+		installedVersion !== null &&
+		selectedVersion !== '' &&
+		compareSemver(selectedVersion, installedVersion) < 0;
+
 	const handlePlay = async () => {
-		if (isInstalling) return;
+		if (isInstalling || selectedIsOlder) return;
 
 		if (installedVersion === selectedVersion || releases.length === 0) {
 			try {
@@ -133,6 +146,8 @@ export function AppLauncher({
 		buttonText = isInstalling ? 'INSTALLING...' : 'INSTALL';
 	} else if (selectedIsNewer) {
 		buttonText = isInstalling ? 'UPDATING...' : 'UPDATE';
+	} else if (selectedIsOlder) {
+		buttonText = 'OLDER VERSION';
 	} else if (isLoading && installedVersion === null) {
 		buttonText = 'LOADING...';
 	}
@@ -156,24 +171,7 @@ export function AppLauncher({
 				{/* Offline Banner */}
 				{isOffline && (
 					<div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/70 backdrop-blur-md border border-white/10 text-white/80 text-xs font-semibold px-4 py-2 rounded-full shadow-xl">
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							className="w-3.5 h-3.5 text-yellow-400 shrink-0"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2.5"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<line x1="1" y1="1" x2="23" y2="23" />
-							<path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
-							<path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
-							<path d="M10.71 5.05A16 16 0 0 1 22.56 9" />
-							<path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
-							<path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-							<line x1="12" y1="20" x2="12.01" y2="20" />
-						</svg>
+						<WifiOff className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
 						{installedVersion !== null
 							? 'Offline — showing installed version only'
 							: 'No internet connection — connect to install'}
@@ -199,7 +197,7 @@ export function AppLauncher({
 									<DropdownMenu>
 										<DropdownMenuTrigger
 											render={
-												<button className="w-full bg-[#2a2a2a] hover:bg-[#3a3a3a] text-white rounded-xl h-14 sm:h-16 border-b-[5px] border-b-black/50 transition-all flex items-center justify-between px-5 shadow-[0_0_20px_rgba(0,0,0,0.4)] outline-none active:border-b-0 active:translate-y-[5px] active:shadow-none data-[popup-open]:border-b-0 data-[popup-open]:translate-y-[5px] data-[popup-open]:shadow-none" />
+												<button className="group w-full bg-[#2a2a2a] hover:bg-[#3a3a3a] text-white rounded-xl h-14 sm:h-16 border-b-[5px] border-b-black/50 transition-all flex items-center justify-between px-5 shadow-[0_0_20px_rgba(0,0,0,0.4)] outline-none active:border-b-0 active:translate-y-[5px] active:shadow-none data-[popup-open]:border-b-0 data-[popup-open]:translate-y-[5px] data-[popup-open]:shadow-none" />
 											}
 										>
 											<div className="flex flex-col items-start overflow-hidden flex-1">
@@ -229,18 +227,7 @@ export function AppLauncher({
 													{selectedVersion || 'Select version'}
 												</span>
 											</div>
-											<svg
-												xmlns="http://www.w3.org/2000/svg"
-												className="w-4 h-4 opacity-60 shrink-0 ml-2 rotate-180"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												strokeWidth="2.5"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											>
-												<polyline points="6 9 12 15 18 9" />
-											</svg>
+											<ChevronUp className="w-5 h-5 opacity-60 shrink-0 ml-2 transition-transform duration-300 group-data-[popup-open]:rotate-180" />
 										</DropdownMenuTrigger>
 										<DropdownMenuContent
 											align="start"
@@ -249,23 +236,12 @@ export function AppLauncher({
 											className="w-56 bg-popover border-border text-popover-foreground rounded-xl shadow-2xl p-2 z-[70]"
 										>
 											{releases.map((release) => {
-												// A release is "older" only if it's semver-lower than installed version
-												const isOlder =
-													installedVersion !== null &&
-													compareSemver(release.tag_name, installedVersion) < 0;
 												const isLocal = release.id === -1; // Synthetic local-only entry
 												return (
 													<DropdownMenuItem
 														key={release.id}
-														disabled={isOlder}
-														onClick={() =>
-															!isOlder && setSelectedVersion(release.tag_name)
-														}
-														className={`focus:bg-accent focus:text-accent-foreground cursor-pointer rounded-lg p-3 flex items-center justify-between gap-3 ${
-															isOlder
-																? 'opacity-40 line-through cursor-not-allowed'
-																: ''
-														} ${
+														onClick={() => setSelectedVersion(release.tag_name)}
+														className={`mb-1 focus:bg-accent focus:text-accent-foreground cursor-pointer rounded-lg p-3 flex items-center justify-between gap-3 ${
 															selectedVersion === release.tag_name
 																? 'bg-accent/50'
 																: ''
@@ -310,20 +286,23 @@ export function AppLauncher({
 							disabled={
 								effectivelyComingSoon ||
 								isInstalling ||
+								selectedIsOlder ||
 								(installedVersion === null && isLoading) ||
 								isRunning ||
 								(isOffline && installedVersion === null)
 							}
 							className={`flex-1 w-full max-w-[320px] text-white text-lg sm:text-xl lg:text-2xl font-black rounded-xl h-14 sm:h-16 uppercase tracking-wider border-b-[5px] active:border-b-0 active:translate-y-[5px] transition-all shadow-[0_0_20px_rgba(76,175,80,0.15)] active:shadow-none disabled:opacity-100 disabled:cursor-not-allowed truncate px-4
-                ${
-									isRunning ||
-									effectivelyComingSoon ||
-									(installedVersion === null && isLoading) ||
-									(isOffline && installedVersion === null)
-										? 'bg-[#555] hover:bg-[#666] border-[#333] shadow-none text-white/70'
-										: 'bg-[#3e8e41] hover:bg-[#4CAF50] border-[#1e5622]'
-								}
-              `}
+					${
+						isRunning ||
+						isInstalling ||
+						selectedIsOlder ||
+						effectivelyComingSoon ||
+						(installedVersion === null && isLoading) ||
+						(isOffline && installedVersion === null)
+							? 'bg-[#555] hover:bg-[#666] border-[#333] shadow-none text-white/70'
+							: 'bg-[#3e8e41] hover:bg-[#4CAF50] border-[#1e5622]'
+					}
+				`}
 						>
 							{buttonText}
 						</Button>

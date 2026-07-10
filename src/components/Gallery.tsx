@@ -97,7 +97,7 @@ export function Gallery() {
 	};
 
 	return (
-		<div className="w-full h-full flex flex-col overflow-y-auto  animate-in fade-in duration-500">
+		<div className="w-full h-full flex flex-col overflow-y-auto animate-in fade-in duration-500">
 			<div className="pb-4 shrink-0">
 				<h2 className="text-3xl font-extrabold tracking-tight text-foreground">
 					Kythia Gallery
